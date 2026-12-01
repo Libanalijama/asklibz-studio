@@ -1,0 +1,216 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #040b11;
+  background-image:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(34, 211, 238, 0.12), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 85% 95%, rgba(14, 165, 233, 0.08), transparent 65%);
+  color: #e6f4f9;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display",
+    "Segoe UI", Roboto, sans-serif;
+}
+
+/* Subtle blueprint micro-grid used in the Director Hero Banner */
+.hud-grid {
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Glowing cyan HUD card surface */
+.hud-panel {
+  background: linear-gradient(180deg, rgba(8, 22, 33, 0.92) 0%, rgba(5, 14, 22, 0.95) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(125, 211, 252, 0.08),
+    0 12px 36px rgba(0, 0, 0, 0.45);
+}
+
+.hud-panel-active {
+  background: linear-gradient(180deg, rgba(10, 31, 46, 0.95) 0%, rgba(6, 18, 28, 0.96) 100%);
+  border: 1px solid rgba(34, 211, 238, 0.65);
+  box-shadow:
+    0 0 24px rgba(34, 211, 238, 0.16),
+    inset 0 0 18px rgba(34, 211, 238, 0.07);
+}
+
+/* Top horizontal cyan light-beam hairline */
+.hud-top-beam {
+  position: relative;
+}
+.hud-top-beam::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(34, 211, 238, 0.08) 0%,
+    rgba(34, 211, 238, 0.65) 22%,
+    rgba(56, 189, 248, 0.85) 55%,
+    rgba(34, 211, 238, 0.18) 100%
+  );
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.45);
+}
+
+/* Primary glowing cyan CTA matching mockup */
+.hud-cta {
+  background: linear-gradient(180deg, #56e8f5 0%, #19bfd6 100%);
+  color: #03151e;
+  box-shadow:
+    0 0 24px rgba(34, 211, 238, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.hud-cta:hover {
+  background: linear-gradient(180deg, #74f0fb 0%, #24cee6 100%);
+  box-shadow:
+    0 0 30px rgba(34, 211, 238, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+/* Diagonal hatch mark at bottom-left of sidebar */
+.hud-hatch {
+  background-image: repeating-linear-gradient(
+    -55deg,
+    rgba(56, 189, 248, 0.45),
+    rgba(56, 189, 248, 0.45) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+}
+
+@keyframes hudSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hudSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes agentWorkBob {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-2.5px) scale(1.06);
+  }
+}
+
+@keyframes agentOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-hud-spin {
+  animation: hudSpinSlow 16s linear infinite;
+}
+
+.animate-hud-spin-rev {
+  animation: hudSpinReverse 12s linear infinite;
+}
+
+.animate-agent-bob {
+  animation: agentWorkBob 1.15s ease-in-out infinite;
+}
+
+.animate-agent-orbit {
+  animation: agentOrbit 2.2s linear infinite;
+}
+
+@keyframes jarvisBeamFlow {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes jarvisFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes jarvisSweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes jarvisEq {
+  0%, 100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-jarvis-beam {
+  animation: jarvisBeamFlow 2.4s linear infinite;
+}
+
+.animate-jarvis-beam-fast {
+  animation: jarvisBeamFlow 0.9s linear infinite;
+}
+
+.animate-jarvis-float {
+  animation: jarvisFloat 4.2s ease-in-out infinite;
+}
+
+.animate-jarvis-sweep {
+  animation: jarvisSweep 14s linear infinite;
+}
+
+.animate-jarvis-eq {
+  animation: jarvisEq 1.2s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.2);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.4);
+}
